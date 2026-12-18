@@ -2,6 +2,7 @@
 title: "Why you should not use process.exit()"
 path: "/why-you-should-not-use-process-exit/"
 date: "2022-01-11"
+tags: Nodejs, JavaScript
 draft: false
 ---
 

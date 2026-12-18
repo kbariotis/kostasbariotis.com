@@ -2,6 +2,7 @@
 title: "How I set up MCPs for my personal assistant"
 path: "/how-i-set-up-mcps-for-my-personal-assistant/"
 date: "2026-11-18"
+tags: AI, MCP
 draft: false
 ---
 

@@ -11,7 +11,7 @@ interface RowProps {
   end?: boolean;
   around?: boolean;
   between?: boolean;
-  middle?: string;
+  middle?: string | boolean;
   [key: string]: any;
 }
 
@@ -20,7 +20,8 @@ const getRowStyle = (
   center: boolean | undefined,
   end: boolean | undefined,
   around: boolean | undefined,
-  between: boolean | undefined
+  between: boolean | undefined,
+  middle: string | boolean | undefined
 ) => {
   let justifyContent = 'flex-start';
   if (start) justifyContent = 'flex-start';
@@ -35,6 +36,7 @@ const getRowStyle = (
     marginLeft: '-8px',
     marginRight: '-8px',
     justifyContent,
+    alignItems: middle ? 'center' : undefined,
   });
 };
 
@@ -47,9 +49,10 @@ const Row = ({
   end,
   around,
   between,
+  middle,
   ...props
 }: RowProps) => {
-  const rowStyle = getRowStyle(start, center, end, around, between);
+  const rowStyle = getRowStyle(start, center, end, around, between, middle);
   return (
     <div css={[rowStyle, customCss]} className={className} {...props}>
       {children}

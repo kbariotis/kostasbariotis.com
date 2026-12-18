@@ -67,7 +67,7 @@ const postTitle = css({
 });
 
 const authorAvatar = css({
-  display: 'inline-block',
+  display: 'block',
   width: '100%',
   maxWidth: '100px',
 });

@@ -1,7 +1,5 @@
 import React from 'react';
 import { Link } from 'gatsby';
-import { FaTwitter } from '@react-icons/all-files/fa/FaTwitter';
-import { FaMedium } from '@react-icons/all-files/fa/FaMedium';
 import { FaLinkedinIn } from '@react-icons/all-files/fa/FaLinkedinIn';
 import { VscGithub } from '@react-icons/all-files/vsc/VscGithub';
 import { BsFillEnvelopeFill } from '@react-icons/all-files/bs/BsFillEnvelopeFill';
@@ -109,32 +107,10 @@ const Footer = () => (
             css={footerSocialListLink}
             rel="noopener noreferrer"
             target="_blank"
-            href="https://twitter.com/kbariotis"
-            title="tweet me"
-          >
-            <FaTwitter />
-          </a>
-        </li>
-        <li css={footerSocialListItem}>
-          <a
-            css={footerSocialListLink}
-            rel="noopener noreferrer"
-            target="_blank"
             href="https://github.com/kbariotis"
             title="contribute"
           >
             <VscGithub />
-          </a>
-        </li>
-        <li css={footerSocialListItem}>
-          <a
-            css={footerSocialListLink}
-            rel="noopener noreferrer"
-            target="_blank"
-            href="https://medium.com/@kbariotis"
-            title="medium"
-          >
-            <FaMedium />
           </a>
         </li>
         <li css={footerSocialListItem}>

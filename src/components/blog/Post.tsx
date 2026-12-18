@@ -31,6 +31,7 @@ const Post = ({ post }: PostProps) => (
     <header>
       <h2
         css={{
+          marginBottom: '0.2rem',
           fontSize: fontSizes.h2,
           lineHeight: lineHeights.h2,
           fontWeight: fontWeights.bold,

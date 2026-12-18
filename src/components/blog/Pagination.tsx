@@ -9,45 +9,35 @@ interface PaginationProps {
   pagesSum: number;
 }
 
-const newerPostsStyle = {
-  float: 'left',
-  '@media(max-width: 768px)': {
-    display: 'block',
-    float: 'none',
-    marginBottom: '1em',
-  },
-};
 const olderPostsStyle = {
-  float: 'right',
-  '@media(max-width: 768px)': {
-    display: 'block',
-    float: 'none',
-    marginTop: '1em',
+  textAlign: 'right' as const,
+  '@media(max-width: 600px)': {
+    textAlign: 'center' as const,
   },
 };
 
 const Pagination = ({ prevPath, nextPath, page, pagesSum }: PaginationProps) => (
   <nav role="navigation">
-    <Row>
-      <Col sm>
+    <Row middle>
+      <Col xs={12} md={4}>
         {prevPath ? (
-          <Link css={newerPostsStyle} to={prevPath}>
+          <Link to={prevPath}>
             <span aria-hidden="true">←</span> Newer Posts
           </Link>
         ) : (
-          <div css={newerPostsStyle}>No more pages</div>
+          <span>No more pages</span>
         )}
       </Col>
-      <Col>
+      <Col xs={12} md={4} css={{ textAlign: 'center' }}>
         <span>{`Page ${page} of ${pagesSum}`}</span>
       </Col>
-      <Col sm>
+      <Col xs={12} md={4} css={olderPostsStyle}>
         {nextPath ? (
-          <Link css={olderPostsStyle} to={nextPath}>
+          <Link to={nextPath}>
             Older Posts <span aria-hidden="true">→</span>
           </Link>
         ) : (
-          <div css={olderPostsStyle}>No more pages</div>
+          <span>No more pages</span>
         )}
       </Col>
     </Row>

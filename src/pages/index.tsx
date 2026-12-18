@@ -15,8 +15,8 @@ import { fontSizes, fontWeights, lineHeights } from '../styles/typography';
 import type { GatsbyPageProps, BasePageData } from '../types';
 
 const olderPostsStyle = css({
-  fontSize: fontSizes.h2,
-  lineHeight: lineHeights.h2,
+  fontSize: fontSizes.h3,
+  lineHeight: lineHeights.h3,
   fontWeight: fontWeights.bold,
   float: 'right',
   color: Variables.lightblue,

@@ -10,43 +10,39 @@ interface TagsPaginationProps {
 }
 
 const newerPostsStyle = {
-  float: 'left',
-  '@media(max-width: 768px)': {
-    display: 'block',
-    float: 'none',
-    marginBottom: '1em',
+  '@media(max-width: 600px)': {
+    textAlign: 'center' as const,
   },
 };
+
 const olderPostsStyle = {
-  float: 'right',
-  '@media(max-width: 768px)': {
-    display: 'block',
-    float: 'none',
-    marginTop: '1em',
+  textAlign: 'right' as const,
+  '@media(max-width: 600px)': {
+    textAlign: 'center' as const,
   },
 };
 
 const Pagination = ({ tag, page, pagesSum }: TagsPaginationProps) => (
   <nav>
-    <Row>
-      <Col sm>
+    <Row middle>
+      <Col xs={12} md={4} css={newerPostsStyle}>
         {page === 2 && (
-          <Link css={newerPostsStyle} to={`/tag/${tag}/`}>
+          <Link to={`/tag/${tag}/`}>
             <span aria-hidden="true">←</span> Newer Posts
           </Link>
         )}
         {page > 2 && (
-          <Link css={newerPostsStyle} to={`/tag/${tag}/page/${page - 1}/`}>
+          <Link to={`/tag/${tag}/page/${page - 1}/`}>
             <span aria-hidden="true">←</span> Newer Posts
           </Link>
         )}
       </Col>
-      <Col>
+      <Col xs={12} md={4} css={{ textAlign: 'center' }}>
         <span>{`Page ${page} of ${pagesSum}`}</span>
       </Col>
-      <Col sm>
+      <Col xs={12} md={4} css={olderPostsStyle}>
         {page < pagesSum && (
-          <Link css={olderPostsStyle} to={`/tag/${tag}/page/${page + 1}/`}>
+          <Link to={`/tag/${tag}/page/${page + 1}/`}>
             Older Posts <span aria-hidden="true">→</span>
           </Link>
         )}

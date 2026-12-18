@@ -17,7 +17,7 @@ const CommaSeparatedTags = ({ tags }: CommaSeparatedTagsProps) => (
   >
     {tags && tags.length && (
       <span>
-        Talking about:{' '}
+        Talks about:{' '}
         {tags.split(', ').map((tag, index, array) => (
           <span key={index}>
             <Link to={`/tag/${tag}/`}>{tag}</Link>
