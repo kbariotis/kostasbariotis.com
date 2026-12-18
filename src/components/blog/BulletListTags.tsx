@@ -3,6 +3,7 @@ import { Link } from 'gatsby';
 import { css } from '@emotion/react';
 
 import Variables from './variables';
+import { fontSizes } from '../../styles/typography';
 
 interface BulletListTagsProps {
   tags: string;
@@ -18,7 +19,7 @@ const tagsContainerStyle = css({
 });
 
 const tagsItemStyle = css({
-  fontSize: '0.8em',
+  fontSize: fontSizes.caption,
   border: `2px solid ${Variables.lightblue}`,
   textAlign: 'center',
   borderRadius: '100px / 100px',

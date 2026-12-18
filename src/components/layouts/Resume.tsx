@@ -1,8 +1,10 @@
 import React from 'react';
 import Helmet from 'react-helmet';
 import { graphql, StaticQuery } from 'gatsby';
-import { css } from '@emotion/react';
+import { css, Global } from '@emotion/react';
 import type { ReactNode } from 'react';
+
+import './fonts.css';
 
 interface ResumeLayoutProps {
   children: ReactNode;
@@ -10,10 +12,15 @@ interface ResumeLayoutProps {
 
 const containerStyle = css({
   color: 'black',
-  '@media print': {
-    fontSize: '12px',
-  },
 });
+
+const printStyles = css`
+  @media print {
+    html {
+      font-size: 14px !important;
+    }
+  }
+`;
 
 export default function ResumeLayout({ children }: ResumeLayoutProps) {
   return (
@@ -33,7 +40,8 @@ export default function ResumeLayout({ children }: ResumeLayoutProps) {
         let { description, title } = data.site.siteMetadata;
 
         return (
-          <div>
+          <>
+            <Global styles={printStyles} />
             <Helmet titleTemplate={`%s - ${title}`} defaultTitle={title}>
               <meta name="description" content={description} />
               <html lang="en" /> {/* this is valid react-helmet usage! */}
@@ -43,7 +51,7 @@ export default function ResumeLayout({ children }: ResumeLayoutProps) {
               <meta name="HandheldFriendly" content="True" />
             </Helmet>
             <section css={containerStyle}>{children}</section>
-          </div>
+          </>
         );
       }}
     />

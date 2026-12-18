@@ -2,6 +2,8 @@ import React from 'react';
 import Img from 'gatsby-image';
 import { graphql, StaticQuery, Link } from 'gatsby';
 
+import { fontSizes, lineHeights } from '../../styles/typography';
+
 const AuthorHeader = () => (
   <StaticQuery
     query={graphql`
@@ -35,7 +37,7 @@ const AuthorHeader = () => (
           <Link
             to="/"
             css={{
-              fontSize: '1.5em',
+              fontSize: fontSizes.h2,
               height: 'auto',
               padding: '10px 15px',
               float: 'left',
@@ -71,7 +73,8 @@ const AuthorHeader = () => (
           </h1>
           <p
             css={{
-              fontSize: '1.1em',
+              fontSize: fontSizes.small,
+              lineHeight: lineHeights.small,
             }}
             dangerouslySetInnerHTML={{ __html: description }}
           />

@@ -3,6 +3,7 @@ import { Link } from 'gatsby';
 
 import { slide as BurgerMenu } from 'react-burger-menu';
 import Variables from './variables';
+import { fontSizes, lineHeights } from '../../styles/typography';
 
 var styles = {
   bmBurgerButton: {
@@ -25,7 +26,8 @@ var styles = {
   bmMenu: {
     background: '#373a47',
     padding: '2.5em 1.5em 0',
-    fontSize: '1.15em',
+    fontSize: fontSizes.body,
+    lineHeight: lineHeights.body,
   },
   bmMorphShape: {
     fill: '#373a47',

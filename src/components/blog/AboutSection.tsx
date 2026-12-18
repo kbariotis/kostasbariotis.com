@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { Row, Col } from '../grid';
 import Variables from './variables';
+import { fontSizes, fontWeights, lineHeights } from '../../styles/typography';
 
 interface AboutSectionProps {
   title: string;
@@ -20,7 +21,9 @@ const AboutSection = ({ title, children }: AboutSectionProps) => (
       md={2}
       css={{
         color: Variables.red,
-        fontWeight: '700',
+        fontWeight: fontWeights.bold,
+        fontSize: fontSizes.h4,
+        lineHeight: lineHeights.h4,
       }}
     >
       {title}

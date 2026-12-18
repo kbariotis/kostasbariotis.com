@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'gatsby';
 import dateformat from 'dateformat';
 
+import { fontSizes, fontWeights, lineHeights } from '../../styles/typography';
+
 interface PostData {
   frontmatter: {
     path: string;
@@ -20,8 +22,9 @@ const NavigateLink = ({ post }: NavigateLinkProps) =>
     <div>
       <Link
         css={{
-          fontSize: '1.11em',
-          fontWeight: 'bold',
+          fontSize: fontSizes.h4,
+          lineHeight: lineHeights.h4,
+          fontWeight: fontWeights.bold,
           color: '#8ab2ff',
           marginBottom: '5px',
         }}
@@ -29,7 +32,9 @@ const NavigateLink = ({ post }: NavigateLinkProps) =>
       >
         {post.frontmatter.title}
       </Link>
-      <div>{dateformat(post.frontmatter.date, 'd mmmm yyyy')}</div>
+      <div css={{ fontSize: fontSizes.small, lineHeight: lineHeights.small }}>
+        {dateformat(post.frontmatter.date, 'd mmmm yyyy')}
+      </div>
       <p>{`${post.excerpt}`}</p>
     </div>
   );

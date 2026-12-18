@@ -17,6 +17,7 @@ import Separator from '../components/blog/Separator';
 import MetaTags from '../components/blog/MetaTags';
 import Variables from '../components/blog/variables';
 import ArticleSchema from '../components/blog/schemas/ArticleSchema';
+import { fontSizes, fontWeights, lineHeights } from '../styles/typography';
 import type { GatsbyPageProps, BasePageData, ImageFluid } from '../types';
 
 interface BlogPostPageData extends BasePageData {
@@ -57,8 +58,9 @@ interface BlogPostPageContext {
 
 const postTitle = css({
   color: Variables.red,
-  fontSize: '2.6em',
-  fontWeight: 700,
+  fontSize: fontSizes.h1,
+  lineHeight: lineHeights.h1,
+  fontWeight: fontWeights.bold,
   '@media(max-width: 768px)': {
     textAlign: 'left',
   },
@@ -76,13 +78,16 @@ const authorAvatarImg = css({
 });
 
 const authorName = css({
-  fontSize: '1.3em',
+  fontSize: fontSizes.body,
+  lineHeight: lineHeights.body,
+  fontWeight: fontWeights.medium,
 });
 
 const postFooter = css({
   paddingTop: '2em',
   paddingBottom: '2em',
-  fontSize: '1.2em',
+  fontSize: fontSizes.small,
+  lineHeight: lineHeights.small,
 });
 const blogSection = css({
   marginTop: '2.5em',
@@ -94,6 +99,8 @@ const blogSectionHeader = css({
 
 const postMetaStyle = css({
   color: 'white',
+  fontSize: fontSizes.small,
+  lineHeight: lineHeights.small,
 });
 
 const mainPostStyle = css({

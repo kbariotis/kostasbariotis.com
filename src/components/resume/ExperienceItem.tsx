@@ -2,6 +2,8 @@ import React from 'react';
 import { css } from '@emotion/react';
 import type { ReactNode } from 'react';
 
+import { fontSizes, lineHeights } from '../../styles/typography';
+
 interface ExperienceItemProps {
   title: string;
   description: string;
@@ -11,7 +13,8 @@ interface ExperienceItemProps {
 }
 
 const skillsStyle = css({
-  fontSize: '0.9rem',
+  fontSize: fontSizes.small,
+  lineHeight: lineHeights.small,
   color: '#666',
   fontStyle: 'italic',
   marginBottom: '0.5rem',

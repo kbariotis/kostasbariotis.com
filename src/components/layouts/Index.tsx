@@ -9,6 +9,7 @@ import { graphql, StaticQuery } from 'gatsby';
 import Footer from '../blog/Footer';
 import Variables from '../blog/variables';
 import Menu from '../blog/Menu';
+import { fontSizes, lineHeights } from '../../styles/typography';
 
 import './fonts.css';
 
@@ -27,28 +28,6 @@ const globalStyles = css`
     text-rendering: 'optimizeLegibility',
     word-wrap: 'break-word',
     hyphens: 'auto',
-  }
-  html.subset-fonts-enabled {
-    font-family: 'Roboto Subset', sans-serif;
-  }
-  html.fonts-enabled {
-    font-family: 'Roboto', sans-serif;
-  }
-  html.subset-fonts-enabled h1,
-  html.subset-fonts-enabled h2,
-  html.subset-fonts-enabled h3,
-  html.subset-fonts-enabled h4,
-  html.subset-fonts-enabled h5,
-  html.subset-fonts-enabled h6 {
-    font-family: 'Roboto Slab Subset', sans-serif;
-  }
-  html.fonts-enabled h1,
-  html.fonts-enabled h2,
-  html.fonts-enabled h3,
-  html.fonts-enabled h4,
-  html.fonts-enabled h5,
-  html.fonts-enabled h6 {
-    font-family: 'Roboto Slab', sans-serif;
   }
 `;
 
@@ -78,7 +57,8 @@ const containerStyle = css({
     borderLeft: `5px solid ${Variables.purple}`,
     paddingLeft: '20px',
     marginLeft: 0,
-    fontSize: '2em',
+    fontSize: fontSizes.h4,
+    lineHeight: lineHeights.body,
     fontStyle: 'italic',
   },
 });

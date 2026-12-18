@@ -13,10 +13,6 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "allowSyntheticDefaultImports": true,
-    "baseUrl": "./src",
-    "paths": {
-      "@/*": ["./*"]
-    },
     "types": ["node"]
   },
   "include": ["src/**/*"],

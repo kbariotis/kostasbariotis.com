@@ -8,11 +8,13 @@ import { BsFillEnvelopeFill } from '@react-icons/all-files/bs/BsFillEnvelopeFill
 
 import { Grid, Row, Col } from '../grid';
 import Variables from './variables';
+import { fontSizes, lineHeights } from '../../styles/typography';
 
 const footer = {
   background: Variables.darkpurple,
   color: Variables.lightpurple,
-  fontSize: '1em',
+  fontSize: fontSizes.small,
+  lineHeight: lineHeights.small,
   fontFamily: "'Roboto', sans-serif",
   fontWeight: '300',
   padding: '3.25em 0',
@@ -25,13 +27,14 @@ const footerLink = {
 const footerLinkSeparator = {
   color: '#3B4B7D',
   margin: '0 5px',
-  fontSize: '0.8em',
+  fontSize: fontSizes.caption,
 };
 
 const footerSocial = {
   background: Variables.darkerpurple,
   color: Variables.darkpurple,
-  fontSize: '0.9em',
+  fontSize: fontSizes.caption,
+  lineHeight: lineHeights.caption,
   paddingTop: '4em',
 };
 const footerSocialLink = {
@@ -43,7 +46,6 @@ const footerSocialLink = {
 };
 
 const footerSocialList = {
-  fontSize: '0.5em',
   textAlign: 'center',
   padding: '0',
 };
@@ -53,11 +55,11 @@ const footerSocialListLink = {
 };
 const footerSocialListItem = {
   display: 'inline-block',
-  width: '2em',
-  height: '2em',
-  fontSize: '3em',
+  width: '2.5rem',
+  height: '2.5rem',
+  fontSize: '1.5rem',
   textAlign: 'center',
-  lineHeight: '2em',
+  lineHeight: '2.5rem',
   borderRadius: '50%',
   margin: '0.5em',
   transition: 'all .1s ease',
@@ -165,7 +167,7 @@ const Footer = () => (
           href="https://github.com/kbariotis/kostasbariotis.com"
           target="_blank"
         >
-          This website is open source
+          This site is open source
         </a>
         <span css={footerLinkSeparator}> • </span>
         <a

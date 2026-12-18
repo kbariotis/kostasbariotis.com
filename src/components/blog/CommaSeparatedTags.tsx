@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'gatsby';
 
+import { fontSizes, lineHeights } from '../../styles/typography';
+
 interface CommaSeparatedTagsProps {
   tags: string;
 }
@@ -9,6 +11,8 @@ const CommaSeparatedTags = ({ tags }: CommaSeparatedTagsProps) => (
   <div
     css={{
       color: 'rgba(255, 255, 255, 0.5)',
+      fontSize: fontSizes.caption,
+      lineHeight: lineHeights.caption,
     }}
   >
     {tags && tags.length && (

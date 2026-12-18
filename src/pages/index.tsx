@@ -1,4 +1,5 @@
 import React from 'react';
+import { css } from '@emotion/react';
 import { graphql, Link } from 'gatsby';
 import type { FC } from 'react';
 
@@ -10,7 +11,19 @@ import Posts from '../components/blog/Posts';
 import MetaTags from '../components/blog/MetaTags';
 import WebPageSchema from '../components/blog/schemas/WebPageSchema';
 import Variables from './../components/blog/variables';
+import { fontSizes, fontWeights, lineHeights } from '../styles/typography';
 import type { GatsbyPageProps, BasePageData } from '../types';
+
+const olderPostsStyle = css({
+  fontSize: fontSizes.h2,
+  lineHeight: lineHeights.h2,
+  fontWeight: fontWeights.bold,
+  float: 'right',
+  color: Variables.lightblue,
+  '@media(max-width: 768px)': {
+    textAlign: 'left',
+  },
+});
 
 interface IndexPageData extends BasePageData {
   allMarkdownRemark: {
@@ -51,17 +64,7 @@ const Index: FC<GatsbyPageProps<IndexPageData>> = ({ data }) => {
         }}
       >
         <header>
-          <h3
-            style={{
-              fontSize: '1.5em',
-              fontWeight: '700',
-              float: 'right',
-              color: Variables.lightblue,
-              '@media(max-width: 768px)': {
-                textAlign: 'left',
-              },
-            }}
-          >
+          <h3 css={olderPostsStyle}>
             <Link to="/page/2">Older Posts &gt;</Link>
           </h3>
         </header>

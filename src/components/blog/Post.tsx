@@ -4,6 +4,7 @@ import dateformat from 'dateformat';
 
 import CommaSeparatedTags from './CommaSeparatedTags';
 import Variables from './variables';
+import { fontSizes, fontWeights, lineHeights } from '../../styles/typography';
 
 interface PostNode {
   frontmatter: {
@@ -28,10 +29,11 @@ const Post = ({ post }: PostProps) => (
     }}
   >
     <header>
-      <h1
+      <h2
         css={{
-          fontSize: '1.5em',
-          fontWeight: '700',
+          fontSize: fontSizes.h2,
+          lineHeight: lineHeights.h2,
+          fontWeight: fontWeights.bold,
           color: Variables.lightblue,
           '@media(max-width: 768px)': {
             textAlign: 'left',
@@ -39,12 +41,14 @@ const Post = ({ post }: PostProps) => (
         }}
       >
         <Link to={post.frontmatter.path}>{post.frontmatter.title}</Link>
-      </h1>
+      </h2>
     </header>
     {!post.frontmatter.draft && (
       <time
         css={{
           color: 'rgba(255, 255, 255, 0.5)',
+          fontSize: fontSizes.small,
+          lineHeight: lineHeights.small,
         }}
         dateTime={dateformat(post.frontmatter.date, 'isoDateTime')}
       >
